@@ -7,7 +7,7 @@ import { renderMarkdown } from './render.mjs';
 const here = dirname(dirname(fileURLToPath(import.meta.url)));
 const db = process.env.TERRARIUM_FORUM_DB ?? '/mnt/data/Cortico/scratch/terrarium-archive/forum.sqlite';
 const boardsFile = process.env.TERRARIUM_BOARDS ?? '/mnt/data/Cortico/scratch/terrarium-archive/boards.json';
-const out = process.env.ARCHIVE_OUT ?? join(here, 'site');
+const out = process.env.ARCHIVE_OUT ?? join(here, 'docs');
 const zone = 'Asia/Shanghai';
 const siteTitle = '生态箱论坛 · 归档';
 const pageSize = 40;

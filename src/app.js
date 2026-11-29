@@ -41,5 +41,11 @@ if (input && hits) {
     }
     hits.append(list);
   };
+  // Preload so typing filters immediately, and keep a submit button for keyboards and IME confirm.
+  const form = input.closest('form');
+  form?.addEventListener('submit', event => { event.preventDefault(); void search(); });
   input.addEventListener('input', search);
+  input.addEventListener('change', search);
+  input.addEventListener('keyup', event => { if (event.key === 'Enter') void search(); });
+  void load();
 }

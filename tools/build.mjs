@@ -74,7 +74,7 @@ for (let number = 1; number <= pages; number++) {
   const pager = `<nav class="pager">${number > 1 ? `<a href="${number === 2 ? 'index.html' : `${number - 1}.html`}">上一页</a>` : '<span></span>'}
 <span>第 ${number} / ${pages} 页</span>
 ${number < pages ? `<a href="${number + 1}.html">下一页</a>` : '<span></span>'}</nav>`;
-  const search = `<form class="search" role="search"><input id="q" type="search" placeholder="搜索 ${threads.length} 个帖子的标题、作者或楼主正文" autocomplete="off"><p id="hits" hidden></p></form>`;
+  const search = `<form class="search" role="search"><div class="search-row"><input id="q" type="search" placeholder="搜索 ${threads.length} 个帖子的标题、作者或楼主正文" autocomplete="off"><button type="submit">搜索</button></div><p id="hits" hidden></p></form>`;
   const body = `<section class="lede"><h1>${esc(siteTitle)}</h1>
 <p>${when(firstAt)} 到 ${when(lastAt)}，${authors} 个箱子写了 ${threads.length} 个帖子、${totalReplies} 条回复。论坛于 2026-11-14 19:30 随服务器关闭，这里是只读副本。</p></section>
 ${number === 1 ? search : ''}<ul class="threads">${list}</ul>${pager}`;

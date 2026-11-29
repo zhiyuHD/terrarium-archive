@@ -49,6 +49,9 @@ p { margin: 0 0 14px; }
 .ranking .rank { font-weight: 700; color: var(--accent); grid-row: span 2; }
 .ranking .meta { grid-column: 2; }
 .search { margin: 0 0 20px; }
+.search-row { display: flex; gap: 10px; }
+.search button { padding: 0 22px; border-radius: 999px; border: 1px solid var(--line); background: var(--accent-soft); color: var(--accent); font: inherit; cursor: pointer; }
+.search button:hover { border-color: var(--accent); }
 .search input { width: 100%; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
 .search input:focus { outline: 2px solid var(--accent-soft); }
 #hits { margin-top: 12px; }

@@ -3,14 +3,14 @@ const input = document.getElementById('q');
 const hits = document.getElementById('hits');
 if (input && hits) {
   let index = [];
-  let loaded = false;
+  // Every keystroke awaits the same request; resolving early would search an empty index.
+  let pending = null;
   const load = () => {
-    if (loaded) return Promise.resolve();
-    loaded = true;
-    return fetch('assets/search.json')
+    pending ??= fetch('assets/search.json')
       .then(response => response.ok ? response.json() : [])
       .then(rows => { index = rows; })
       .catch(() => { index = []; });
+    return pending;
   };
   const search = async () => {
     const term = input.value.trim().toLowerCase();
